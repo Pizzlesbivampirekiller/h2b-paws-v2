@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'How do I find the right size for my pet?',
-    a: 'Each product page includes a detailed size guide with measurements. As a general rule, measure your pet\'s neck circumference for collars, chest girth for harnesses, and length for beds. Still unsure? Contact us for personalized sizing help.',
+    a: 'Products with sizes include a size guide on their product page showing how to measure your pet. As a general rule, measure your pet\'s neck circumference for collars, chest girth for harnesses, and length for beds. Still unsure? Contact us for personalized sizing help.',
   },
   {
     q: 'Are your products eco-friendly?',

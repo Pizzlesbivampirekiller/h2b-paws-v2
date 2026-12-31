@@ -22,6 +22,32 @@ const EXTRA_PHOTOS = {
   ],
 }
 
+const MEASURE_STEPS = [
+  { title: 'Neck', text: 'Measure around the base of your dog\'s neck, where a collar sits. You should be able to slip two fingers underneath.' },
+  { title: 'Chest', text: 'Measure around the widest part of the chest, just behind the front legs. Use this for vests and harnesses.' },
+  { title: 'Back length', text: 'Measure from the base of the neck to the base of the tail along the spine. Use this for vests, sweaters and raincoats.' },
+  { title: 'Bed length', text: 'With your dog lying stretched out, measure from the tip of the nose to the base of the tail. Choose a bed that is longer than this so they can settle comfortably.' },
+]
+
+function SizeGuide() {
+  return (
+    <div className="mt-4 rounded-2xl bg-white border border-sand p-6">
+      <h2 className="font-serif text-lg font-semibold text-charcoal mb-4">How to measure your dog</h2>
+      <ul className="space-y-4">
+        {MEASURE_STEPS.map((step) => (
+          <li key={step.title}>
+            <p className="text-sm font-medium text-charcoal mb-1">{step.title}</p>
+            <p className="text-sm text-charcoal/50 leading-relaxed">{step.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm text-charcoal/50 leading-relaxed mt-4">
+        Measure over the fur with a soft tape, keeping it snug without pressing the coat down. If your dog falls between two sizes, choose the larger one.
+      </p>
+    </div>
+  )
+}
+
 function defaultSelection(product) {
   return Object.fromEntries(product.options.map((o) => [o.name, o.values[0]]))
 }
@@ -45,6 +71,7 @@ export default function ProductPage() {
   const [showConfetti, setShowConfetti] = useState(false)
   const [error, setError] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
+  const [showSizeGuide, setShowSizeGuide] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -185,6 +212,19 @@ export default function ProductPage() {
                   </div>
                 </div>
               ))}
+
+              {product.options.some((o) => o.name === 'Size' && o.values.length > 1) && (
+                <div className="mb-8">
+                  <button
+                    type="button"
+                    onClick={() => setShowSizeGuide((v) => !v)}
+                    className="text-sm font-medium text-terracotta underline underline-offset-4 cursor-pointer"
+                  >
+                    {showSizeGuide ? 'Hide size guide' : 'Size guide'}
+                  </button>
+                  {showSizeGuide && <SizeGuide />}
+                </div>
+              )}
 
               {!variant && (
                 <p className="text-sm text-charcoal/50 mb-6">This combination is not available.</p>

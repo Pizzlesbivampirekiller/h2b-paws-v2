@@ -249,7 +249,7 @@ export default function ProductPage() {
                 </div>
               ))}
 
-              {product.options.some((o) => o.name === 'Size' && o.values.length > 1) && (
+              {product.options.some((o) => /size|尺寸/i.test(o.name) && o.values.length > 1) && (
                 <div className="mb-8">
                   <button
                     type="button"

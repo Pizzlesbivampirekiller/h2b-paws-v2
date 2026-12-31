@@ -5,8 +5,6 @@ export const products = [
     slug: "artisan-leather-collar",
     category: "accessories",
     price: 89,
-    rating: 4.9,
-    reviews: 124,
     colors: ["#8B4513", "#1A1A1A", "#C47354"],
     sizes: ["XS", "S", "M", "L", "XL"],
     images: [
@@ -18,31 +16,11 @@ export const products = [
     badge: "Best Seller",
   },
   {
-    id: 2,
-    name: "Premium Orthopedic Bed",
-    slug: "premium-orthopedic-bed",
-    category: "beds",
-    price: 199,
-    rating: 4.8,
-    reviews: 89,
-    colors: ["#8FA88F", "#E8D5C4", "#6B7B6B"],
-    sizes: ["S", "M", "L"],
-    images: [
-      "https://images.unsplash.com/photo-1541188495357-ad2e42a0b7ce?w=600&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=600&h=600&fit=crop",
-    ],
-    description: "Memory foam orthopedic bed with temperature-regulating cover. Recommended by veterinarians.",
-    featured: true,
-    badge: "New",
-  },
-  {
     id: 3,
     name: "Gourmet Treat Collection",
     slug: "gourmet-treat-collection",
     category: "food",
     price: 45,
-    rating: 4.7,
-    reviews: 256,
     colors: [],
     sizes: ["Standard"],
     images: [
@@ -59,8 +37,6 @@ export const products = [
     slug: "merino-wool-sweater",
     category: "clothing",
     price: 75,
-    rating: 4.6,
-    reviews: 67,
     colors: ["#C47354", "#1A1A1A", "#8FA88F", "#E8D5C4"],
     sizes: ["XS", "S", "M", "L", "XL"],
     images: [
@@ -77,8 +53,6 @@ export const products = [
     slug: "ceramic-water-fountain",
     category: "accessories",
     price: 129,
-    rating: 4.9,
-    reviews: 198,
     colors: ["#FFFFFF", "#1A1A1A"],
     sizes: ["Standard"],
     images: [
@@ -95,8 +69,6 @@ export const products = [
     slug: "adventure-harness",
     category: "accessories",
     price: 65,
-    rating: 4.7,
-    reviews: 143,
     colors: ["#C47354", "#8FA88F", "#1A1A1A", "#D4A853"],
     sizes: ["XS", "S", "M", "L"],
     images: [
@@ -113,8 +85,6 @@ export const products = [
     slug: "natural-grooming-kit",
     category: "grooming",
     price: 55,
-    rating: 4.5,
-    reviews: 78,
     colors: [],
     sizes: ["Standard"],
     images: [
@@ -131,8 +101,6 @@ export const products = [
     slug: "minimalist-food-bowl-set",
     category: "food",
     price: 68,
-    rating: 4.8,
-    reviews: 112,
     colors: ["#FFFFFF", "#1A1A1A", "#E8D5C4"],
     sizes: ["S", "M"],
     images: [
@@ -149,8 +117,6 @@ export const products = [
     slug: "cooling-mat-pro",
     category: "beds",
     price: 49,
-    rating: 4.4,
-    reviews: 56,
     colors: ["#8FA88F", "#C47354"],
     sizes: ["S", "M", "L"],
     images: [
@@ -167,8 +133,6 @@ export const products = [
     slug: "eco-poop-bag-dispenser",
     category: "accessories",
     price: 24,
-    rating: 4.6,
-    reviews: 234,
     colors: ["#C47354", "#8FA88F", "#1A1A1A"],
     sizes: ["Standard"],
     images: [
@@ -185,8 +149,6 @@ export const products = [
     slug: "designer-dog-raincoat",
     category: "clothing",
     price: 95,
-    rating: 4.5,
-    reviews: 45,
     colors: ["#D4A853", "#1A1A1A", "#C47354"],
     sizes: ["XS", "S", "M", "L"],
     images: [
@@ -203,8 +165,6 @@ export const products = [
     slug: "interactive-puzzle-feeder",
     category: "food",
     price: 38,
-    rating: 4.3,
-    reviews: 92,
     colors: ["#FFFFFF", "#8FA88F"],
     sizes: ["Standard"],
     images: [

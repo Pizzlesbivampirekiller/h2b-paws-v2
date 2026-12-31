@@ -169,7 +169,7 @@ export default function SupportPage() {
           >
             Thank you for shopping with H2B Paws. Here is how we ship your order, what it costs, and how returns and refunds work.
           </motion.p>
-          <p className="text-cream/30 text-sm mt-6">Last updated: November 15, 2026</p>
+          <p className="text-cream/30 text-sm mt-6">Last updated: December 31, 2026</p>
         </div>
       </section>
 

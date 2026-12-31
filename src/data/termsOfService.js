@@ -1,4 +1,4 @@
-export const TERMS_LAST_UPDATED = 'November 15, 2026'
+export const TERMS_LAST_UPDATED = 'December 31, 2026'
 
 export const TERMS_SECTIONS = [
   {

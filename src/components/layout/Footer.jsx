@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Camera, MessageCircle, Film } from 'lucide-react'
 
 const footerLinks = {
   Shop: [
@@ -8,7 +7,6 @@ const footerLinks = {
   Company: [
     { label: 'Journal', path: '/blog' },
     { label: 'Contact', path: '/contact' },
-    { label: 'Careers', path: '/contact' },
   ],
   Support: [
     { label: 'Shipping & Returns', path: '/support' },
@@ -28,20 +26,9 @@ export default function Footer() {
               <img src="/logo.png" alt="H2B Paws" className="h-6 w-auto" />
               <span className="font-serif text-xl font-semibold text-cream">H2B Paws</span>
             </Link>
-            <p className="text-cream/40 text-sm leading-relaxed mb-6">
+            <p className="text-cream/40 text-sm leading-relaxed">
               Simple cooling gear for dogs. Just add water and keep your dog comfortable when the weather turns warm.
             </p>
-            <div className="flex gap-3">
-              {[Camera, MessageCircle, Film].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 hover:bg-terracotta text-cream/50 hover:text-cream transition-all cursor-pointer"
-                >
-                  <Icon size={16} />
-                </a>
-              ))}
-            </div>
           </div>
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>

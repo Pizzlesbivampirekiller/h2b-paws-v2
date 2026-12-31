@@ -61,7 +61,7 @@ export default function HeroSection() {
             <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }} className="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-semibold leading-[1.05] text-charcoal mb-6">
               {siteContent.heroHeadline1}
               <br />
-              meets <span className="italic text-terracotta">{siteContent.heroHeadlineItalic}</span>
+              <span className="italic text-terracotta">{siteContent.heroHeadlineItalic}</span>
             </motion.h1>
 
             <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }} className="text-lg lg:text-xl text-charcoal/50 max-w-lg mb-10 leading-relaxed">

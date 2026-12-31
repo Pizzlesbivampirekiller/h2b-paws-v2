@@ -9,10 +9,10 @@ const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
 const defaultContent = {
   "splashSlogan": "Every Degree Matters",
-  "heroBadge": "H2b-Paws",
-  "heroHeadline1": "Just",
-  "heroHeadlineItalic": "Cool",
-  "heroSubheading": "Thoughtfully crafted essentials for the modern pet.",
+  "heroBadge": "Cooling Gear for Dogs",
+  "heroHeadline1": "Keep your dog",
+  "heroHeadlineItalic": "cool.",
+  "heroSubheading": "Simple cooling gear for dogs. Just add water and keep your dog comfortable when the weather turns warm.",
   "heroCta1": "Explore Collection",
   "heroCta2": "",
   "heroStats": [
@@ -44,11 +44,9 @@ const defaultContent = {
   "aboutDesc": "Born from a belief that pets deserve the best.",
   "contactTitle": "We'd love to hear from you",
   "contactDesc": "Whether it's a question about sizing, a custom order request, or just saying hello.",
-  "footerTitle": "Join the H2B Pack",
-  "footerDesc": "Subscribe for early access.",
   "shopTitle": "Shop H2B Paws",
-  "shopSubtitle": "Premium Essentials",
-  "shopDesc": "Browse our collection.",
+  "shopSubtitle": "Our Collection",
+  "shopDesc": "Browse our cooling gear for dogs.",
   "bgCta": "",
   "bgAbout": "",
   "bgContact": ""
@@ -91,7 +89,6 @@ export function AdminProvider({ children }) {
         setApiOnline(true)
       } catch {
         // API not available, use defaults
-        console.log('Admin API not available, using defaults')
       }
     }
     load()

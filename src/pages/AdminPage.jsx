@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Lock, Eye, EyeOff, Save, Trash2, Plus, X, Image, RotateCcw,
-  Check, LogOut, Settings, Type, Layout, ShoppingBag, FileText, Home, Info, Phone
+  Lock, Eye, EyeOff, Save, Trash2, Plus, Image, RotateCcw,
+  LogOut, Settings, Type, ShoppingBag, Home
 } from 'lucide-react'
 import { useAdmin } from '../context/AdminContext'
 import { categories } from '../data/products'
@@ -154,7 +154,6 @@ export default function AdminPage() {
           <div className="space-y-8">
             {[
               { title: 'Splash Screen', items: [{ key: 'splashSlogan', label: 'Slogan', val: siteContent.splashSlogan }] },
-              { title: 'Footer', items: [{ key: 'footerTitle', label: 'Newsletter Title', val: siteContent.footerTitle }, { key: 'footerDesc', label: 'Newsletter Description', val: siteContent.footerDesc, big: true }] },
               { title: 'Featured Products Section', items: [{ key: 'featuredSubtitle', label: 'Subtitle', val: siteContent.featuredSubtitle }, { key: 'featuredTitle', label: 'Title', val: siteContent.featuredTitle }, { key: 'featuredDesc', label: 'Description', val: siteContent.featuredDesc, big: true }] },
               { title: 'Categories Section', items: [{ key: 'categoriesSubtitle', label: 'Subtitle', val: siteContent.categoriesSubtitle }, { key: 'categoriesTitle', label: 'Title', val: siteContent.categoriesTitle }, { key: 'categoriesDesc', label: 'Description', val: siteContent.categoriesDesc, big: true }] },
               { title: 'Testimonials Section', items: [{ key: 'testimonialsSubtitle', label: 'Subtitle', val: siteContent.testimonialsSubtitle }, { key: 'testimonialsTitle', label: 'Title', val: siteContent.testimonialsTitle }] },

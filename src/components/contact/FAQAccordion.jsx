@@ -5,7 +5,7 @@ import { Plus, Minus } from 'lucide-react'
 const faqs = [
   {
     q: 'What is your shipping policy?',
-    a: 'We offer free standard shipping on all orders over $50. Express shipping is available for a flat rate of $15. Orders are processed within 1-2 business days and typically arrive within 3-7 business days.',
+    a: 'Orders are processed as soon as possible. Shipping costs and estimated delivery times are shown at checkout based on your destination and the shipping method you choose. See our Shipping & Returns page for full details, including customs duties and taxes for international orders.',
   },
   {
     q: 'Can I return or exchange an item?',
@@ -14,10 +14,6 @@ const faqs = [
   {
     q: 'How do I find the right size for my pet?',
     a: 'Products with sizes include a size guide on their product page showing how to measure your pet. As a general rule, measure your pet\'s neck circumference for collars, chest girth for harnesses, and length for beds. Still unsure? Contact us for personalized sizing help.',
-  },
-  {
-    q: 'Are your products eco-friendly?',
-    a: 'Yes. Sustainability is at our core. We use ethically-sourced leather, organic cotton, recycled packaging, and we\'re certified carbon-neutral. Every purchase supports our reforestation partner projects.',
   },
   {
     q: 'Do you offer a warranty?',

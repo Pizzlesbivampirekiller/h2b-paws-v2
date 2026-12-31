@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Lock, Eye, EyeOff, Save, Trash2, Plus, X, Image, RotateCcw,
-  Check, LogOut, Settings, Type, Layout, ShoppingBag, FileText, Home, Info, Phone
+  Lock, Eye, EyeOff, Save, Trash2, Plus, Image, RotateCcw,
+  LogOut, Settings, Type, ShoppingBag, Home
 } from 'lucide-react'
 import { useAdmin } from '../context/AdminContext'
 import { categories } from '../data/products'
@@ -106,7 +106,7 @@ const tabs = [
 export default function AdminPage() {
   const {
     products, siteContent, updateProduct, updateProductImage, addProduct, deleteProduct,
-    resetProducts, updateContent, updateStat, resetContent, isAuthenticated, login, logout,
+    resetProducts, updateContent, resetContent, isAuthenticated, login, logout,
     uploadImage, apiOnline,
   } = useAdmin()
 
@@ -154,7 +154,6 @@ export default function AdminPage() {
           <div className="space-y-8">
             {[
               { title: 'Splash Screen', items: [{ key: 'splashSlogan', label: 'Slogan', val: siteContent.splashSlogan }] },
-              { title: 'Footer', items: [{ key: 'footerTitle', label: 'Newsletter Title', val: siteContent.footerTitle }, { key: 'footerDesc', label: 'Newsletter Description', val: siteContent.footerDesc, big: true }] },
               { title: 'Featured Products Section', items: [{ key: 'featuredSubtitle', label: 'Subtitle', val: siteContent.featuredSubtitle }, { key: 'featuredTitle', label: 'Title', val: siteContent.featuredTitle }, { key: 'featuredDesc', label: 'Description', val: siteContent.featuredDesc, big: true }] },
               { title: 'Categories Section', items: [{ key: 'categoriesSubtitle', label: 'Subtitle', val: siteContent.categoriesSubtitle }, { key: 'categoriesTitle', label: 'Title', val: siteContent.categoriesTitle }, { key: 'categoriesDesc', label: 'Description', val: siteContent.categoriesDesc, big: true }] },
               { title: 'Testimonials Section', items: [{ key: 'testimonialsSubtitle', label: 'Subtitle', val: siteContent.testimonialsSubtitle }, { key: 'testimonialsTitle', label: 'Title', val: siteContent.testimonialsTitle }] },
@@ -190,17 +189,6 @@ export default function AdminPage() {
                 <Field label="Subheading" value={siteContent.heroSubheading} onChange={(v) => updateContent('heroSubheading', v)} big />
                 <Field label="CTA Button 1" value={siteContent.heroCta1} onChange={(v) => updateContent('heroCta1', v)} />
                 <Field label="CTA Button 2" value={siteContent.heroCta2} onChange={(v) => updateContent('heroCta2', v)} />
-              </div>
-            </div>
-            <div className="bg-white rounded-2xl p-6 border border-sand/50">
-              <h3 className="font-serif text-lg font-semibold text-charcoal mb-4">Hero Stats</h3>
-              <div className="space-y-4">
-                {siteContent.heroStats.map((stat, i) => (
-                  <div key={i} className="flex gap-4 items-end">
-                    <Field label="Value" value={stat.value} onChange={(v) => updateStat(i, 'value', v)} />
-                    <Field label="Label" value={stat.label} onChange={(v) => updateStat(i, 'label', v)} />
-                  </div>
-                ))}
               </div>
             </div>
           </div>

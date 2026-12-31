@@ -9,26 +9,12 @@ const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
 const defaultContent = {
   "splashSlogan": "Every Degree Matters",
-  "heroBadge": "H2b-Paws",
-  "heroHeadline1": "Just",
-  "heroHeadlineItalic": "Cool",
-  "heroSubheading": "Thoughtfully crafted essentials for the modern pet.",
+  "heroBadge": "Cooling Gear for Dogs",
+  "heroHeadline1": "Keep your dog",
+  "heroHeadlineItalic": "cool.",
+  "heroSubheading": "Simple cooling gear for dogs. Just add water and keep your dog comfortable when the weather turns warm.",
   "heroCta1": "Explore Collection",
   "heroCta2": "",
-  "heroStats": [
-    {
-      "value": "10K+",
-      "label": "Happy Pets"
-    },
-    {
-      "value": "40+",
-      "label": "Countries"
-    },
-    {
-      "value": "4.9",
-      "label": "Avg. Rating"
-    }
-  ],
   "featuredSubtitle": "Curated Selection",
   "featuredTitle": "Featured Favorites",
   "featuredDesc": "Our most-loved pieces.",
@@ -44,11 +30,9 @@ const defaultContent = {
   "aboutDesc": "Born from a belief that pets deserve the best.",
   "contactTitle": "We'd love to hear from you",
   "contactDesc": "Whether it's a question about sizing, a custom order request, or just saying hello.",
-  "footerTitle": "Join the H2B Pack",
-  "footerDesc": "Subscribe for early access.",
   "shopTitle": "Shop H2B Paws",
-  "shopSubtitle": "Premium Essentials",
-  "shopDesc": "Browse our collection.",
+  "shopSubtitle": "Our Collection",
+  "shopDesc": "Browse our cooling gear for dogs.",
   "bgCta": "",
   "bgAbout": "",
   "bgContact": ""
@@ -91,7 +75,6 @@ export function AdminProvider({ children }) {
         setApiOnline(true)
       } catch {
         // API not available, use defaults
-        console.log('Admin API not available, using defaults')
       }
     }
     load()
@@ -105,21 +88,6 @@ export function AdminProvider({ children }) {
         apiFetch('/content', {
           method: 'PUT',
           body: JSON.stringify({ [key]: value, password: 'h2badmin2026' }),
-        }).catch(() => {})
-      }
-      return next
-    })
-  }, [apiOnline])
-
-  const updateStat = useCallback((index, field, value) => {
-    setSiteContent(prev => {
-      const stats = [...prev.heroStats]
-      stats[index] = { ...stats[index], [field]: value }
-      const next = { ...prev, heroStats: stats }
-      if (apiOnline) {
-        apiFetch('/content', {
-          method: 'PUT',
-          body: JSON.stringify({ heroStats: stats, password: 'h2badmin2026' }),
         }).catch(() => {})
       }
       return next
@@ -227,7 +195,7 @@ export function AdminProvider({ children }) {
     <AdminContext.Provider value={{
       products, siteContent, apiOnline,
       updateProduct, updateProductImage, addProduct, deleteProduct, resetProducts,
-      updateContent, updateStat, resetContent,
+      updateContent, resetContent,
       uploadImage,
       isAuthenticated, login, logout,
     }}>

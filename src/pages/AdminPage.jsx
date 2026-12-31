@@ -113,8 +113,8 @@ export default function AdminPage() {
   const [tab, setTab] = useState('text')
   const [showAdd, setShowAdd] = useState(false)
   const [newProduct, setNewProduct] = useState({
-    name: '', slug: '', category: 'accessories', price: 0, rating: 5,
-    reviews: 0, colors: [], sizes: [], images: [], description: '', featured: false, badge: null,
+    name: '', slug: '', category: 'accessories', price: 0,
+    colors: [], sizes: [], images: [], description: '', featured: false, badge: null,
   })
 
   if (!isAuthenticated) return <LoginScreen onLogin={login} />
@@ -122,7 +122,7 @@ export default function AdminPage() {
   const handleAdd = () => {
     if (!newProduct.name || !newProduct.slug) return
     addProduct({ ...newProduct, images: newProduct.images.filter(Boolean), colors: newProduct.colors.filter(Boolean), sizes: newProduct.sizes.filter(Boolean) })
-    setNewProduct({ name: '', slug: '', category: 'accessories', price: 0, rating: 5, reviews: 0, colors: [], sizes: [], images: [], description: '', featured: false, badge: null })
+    setNewProduct({ name: '', slug: '', category: 'accessories', price: 0, colors: [], sizes: [], images: [], description: '', featured: false, badge: null })
     setShowAdd(false)
   }
 

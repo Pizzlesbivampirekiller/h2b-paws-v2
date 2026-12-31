@@ -25,7 +25,7 @@ const defaultContent = {
   "testimonialsTitle": "Loved by Pets & Parents",
   "ctaHeadline": "Ready to treat\nyour companion to\nthe best?",
   "ctaHeadlineItalic": "the best",
-  "ctaSubheading": "Join 10,000+ pet parents who've upgraded their companion's lifestyle.",
+  "ctaSubheading": "Join pet parents who've upgraded their companion's lifestyle.",
   "aboutTitle": "Cooling comfort for the modern companion",
   "aboutDesc": "Born from a belief that pets deserve the best.",
   "contactTitle": "We'd love to hear from you",

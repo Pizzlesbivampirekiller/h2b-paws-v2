@@ -15,20 +15,6 @@ const defaultContent = {
   "heroSubheading": "Simple cooling gear for dogs. Just add water and keep your dog comfortable when the weather turns warm.",
   "heroCta1": "Explore Collection",
   "heroCta2": "",
-  "heroStats": [
-    {
-      "value": "10K+",
-      "label": "Happy Pets"
-    },
-    {
-      "value": "40+",
-      "label": "Countries"
-    },
-    {
-      "value": "4.9",
-      "label": "Avg. Rating"
-    }
-  ],
   "featuredSubtitle": "Curated Selection",
   "featuredTitle": "Featured Favorites",
   "featuredDesc": "Our most-loved pieces.",
@@ -102,21 +88,6 @@ export function AdminProvider({ children }) {
         apiFetch('/content', {
           method: 'PUT',
           body: JSON.stringify({ [key]: value, password: 'h2badmin2026' }),
-        }).catch(() => {})
-      }
-      return next
-    })
-  }, [apiOnline])
-
-  const updateStat = useCallback((index, field, value) => {
-    setSiteContent(prev => {
-      const stats = [...prev.heroStats]
-      stats[index] = { ...stats[index], [field]: value }
-      const next = { ...prev, heroStats: stats }
-      if (apiOnline) {
-        apiFetch('/content', {
-          method: 'PUT',
-          body: JSON.stringify({ heroStats: stats, password: 'h2badmin2026' }),
         }).catch(() => {})
       }
       return next
@@ -224,7 +195,7 @@ export function AdminProvider({ children }) {
     <AdminContext.Provider value={{
       products, siteContent, apiOnline,
       updateProduct, updateProductImage, addProduct, deleteProduct, resetProducts,
-      updateContent, updateStat, resetContent,
+      updateContent, resetContent,
       uploadImage,
       isAuthenticated, login, logout,
     }}>

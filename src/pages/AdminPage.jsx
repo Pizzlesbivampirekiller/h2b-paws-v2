@@ -106,7 +106,7 @@ const tabs = [
 export default function AdminPage() {
   const {
     products, siteContent, updateProduct, updateProductImage, addProduct, deleteProduct,
-    resetProducts, updateContent, updateStat, resetContent, isAuthenticated, login, logout,
+    resetProducts, updateContent, resetContent, isAuthenticated, login, logout,
     uploadImage, apiOnline,
   } = useAdmin()
 
@@ -189,17 +189,6 @@ export default function AdminPage() {
                 <Field label="Subheading" value={siteContent.heroSubheading} onChange={(v) => updateContent('heroSubheading', v)} big />
                 <Field label="CTA Button 1" value={siteContent.heroCta1} onChange={(v) => updateContent('heroCta1', v)} />
                 <Field label="CTA Button 2" value={siteContent.heroCta2} onChange={(v) => updateContent('heroCta2', v)} />
-              </div>
-            </div>
-            <div className="bg-white rounded-2xl p-6 border border-sand/50">
-              <h3 className="font-serif text-lg font-semibold text-charcoal mb-4">Hero Stats</h3>
-              <div className="space-y-4">
-                {siteContent.heroStats.map((stat, i) => (
-                  <div key={i} className="flex gap-4 items-end">
-                    <Field label="Value" value={stat.value} onChange={(v) => updateStat(i, 'value', v)} />
-                    <Field label="Label" value={stat.label} onChange={(v) => updateStat(i, 'label', v)} />
-                  </div>
-                ))}
               </div>
             </div>
           </div>

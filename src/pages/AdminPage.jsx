@@ -73,9 +73,9 @@ function LoginScreen({ onLogin }) {
   const [error, setError] = useState('')
   const [show, setShow] = useState(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!onLogin(password)) { setError('Invalid password'); setPassword('') }
+    if (!(await onLogin(password))) { setError('Invalid password'); setPassword('') }
   }
 
   return (

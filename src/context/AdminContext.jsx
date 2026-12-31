@@ -1,9 +1,8 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react'
+import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react'
 import { products as defaultProducts } from '../data/products'
 
 const AdminContext = createContext()
 
-const AUTH_KEY = 'h2b-admin-auth'
 // Change this to your Nitro backend URL after deploying
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
@@ -69,7 +68,8 @@ async function apiFetch(path, options = {}) {
 export function AdminProvider({ children }) {
   const [products, setProducts] = useState(defaultProducts)
   const [siteContent, setSiteContent] = useState(defaultContent)
-  const [isAuthenticated, setIsAuthenticated] = useState(() => sessionStorage.getItem(AUTH_KEY) === 'true')
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const adminPasswordRef = useRef(null)
   const [apiOnline, setApiOnline] = useState(false)
 
   // Fetch data from API on mount
@@ -104,7 +104,7 @@ export function AdminProvider({ children }) {
       if (apiOnline) {
         apiFetch('/content', {
           method: 'PUT',
-          body: JSON.stringify({ [key]: value, password: 'h2badmin2026' }),
+          body: JSON.stringify({ [key]: value, password: adminPasswordRef.current }),
         }).catch(() => {})
       }
       return next
@@ -119,7 +119,7 @@ export function AdminProvider({ children }) {
       if (apiOnline) {
         apiFetch('/content', {
           method: 'PUT',
-          body: JSON.stringify({ heroStats: stats, password: 'h2badmin2026' }),
+          body: JSON.stringify({ heroStats: stats, password: adminPasswordRef.current }),
         }).catch(() => {})
       }
       return next
@@ -131,7 +131,7 @@ export function AdminProvider({ children }) {
     if (apiOnline) {
       apiFetch('/content', {
         method: 'PUT',
-        body: JSON.stringify({ ...defaultContent, password: 'h2badmin2026' }),
+        body: JSON.stringify({ ...defaultContent, password: adminPasswordRef.current }),
       }).catch(() => {})
     }
   }, [apiOnline])
@@ -143,7 +143,7 @@ export function AdminProvider({ children }) {
       if (apiOnline) {
         apiFetch(`/products/${id}`, {
           method: 'PUT',
-          body: JSON.stringify({ ...updates, password: 'h2badmin2026' }),
+          body: JSON.stringify({ ...updates, password: adminPasswordRef.current }),
         }).catch(() => {})
       }
       return next
@@ -161,7 +161,7 @@ export function AdminProvider({ children }) {
       if (apiOnline) {
         apiFetch(`/products/${id}`, {
           method: 'PUT',
-          body: JSON.stringify({ images: next.find(p => p.id === id).images, password: 'h2badmin2026' }),
+          body: JSON.stringify({ images: next.find(p => p.id === id).images, password: adminPasswordRef.current }),
         }).catch(() => {})
       }
       return next
@@ -175,7 +175,7 @@ export function AdminProvider({ children }) {
     if (apiOnline) {
       apiFetch('/products', {
         method: 'POST',
-        body: JSON.stringify({ ...newProduct, password: 'h2badmin2026' }),
+        body: JSON.stringify({ ...newProduct, password: adminPasswordRef.current }),
       }).catch(() => {})
     }
   }, [products, apiOnline])
@@ -185,7 +185,7 @@ export function AdminProvider({ children }) {
     if (apiOnline) {
       apiFetch(`/products/${id}`, {
         method: 'DELETE',
-        body: JSON.stringify({ password: 'h2badmin2026' }),
+        body: JSON.stringify({ password: adminPasswordRef.current }),
       }).catch(() => {})
     }
   }, [apiOnline])
@@ -198,7 +198,7 @@ export function AdminProvider({ children }) {
   const uploadImage = useCallback(async (file) => {
     const formData = new FormData()
     formData.append('file', file)
-    formData.append('password', 'h2badmin2026')
+    formData.append('password', adminPasswordRef.current)
     const res = await fetch(`${API_BASE}/api/upload`, { method: 'POST', body: formData })
     if (!res.ok) {
       const err = await res.json().catch(() => ({ message: 'Upload failed' }))
@@ -209,18 +209,21 @@ export function AdminProvider({ children }) {
   }, [])
 
   // Auth
-  const login = useCallback((password) => {
-    if (password === 'h2badmin2026') {
-      setIsAuthenticated(true)
-      sessionStorage.setItem(AUTH_KEY, 'true')
-      return true
-    }
-    return false
+  const login = useCallback(async (password) => {
+    const res = await fetch(`${API_BASE}/api/auth`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+    }).catch(() => null)
+    if (!res?.ok) return false
+    adminPasswordRef.current = password
+    setIsAuthenticated(true)
+    return true
   }, [])
 
   const logout = useCallback(() => {
+    adminPasswordRef.current = null
     setIsAuthenticated(false)
-    sessionStorage.removeItem(AUTH_KEY)
   }, [])
 
   return (
